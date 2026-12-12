@@ -1,0 +1,16 @@
+diff --git a/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift b/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
+index 40e13ad..0d57098 100644
+--- a/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
++++ b/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
+@@ -538,7 +538,10 @@ extension G7PeripheralManager: CBPeripheralDelegate {
+             }
+         } else if let macro = configuration.valueUpdateMacros[characteristic.uuid] {
+             macro(self)
+-        } else if commandConditions.isEmpty {
++        } else {
++            // Unconditionally, pending command or not. With control subscribed
++            // before authentication, the glucose reply can arrive while the
++            // authentication subscription is still waiting for its response.
+             notifyDelegate = true // execute after the unlock
+         }
+ 
