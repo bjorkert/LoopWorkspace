@@ -1,0 +1,60 @@
+diff --git a/G7SensorKit/G7SensorKit/G7CGMManager/G7Sensor.swift b/G7SensorKit/G7SensorKit/G7CGMManager/G7Sensor.swift
+index 0530bba..5d21daa 100644
+--- a/G7SensorKit/G7SensorKit/G7CGMManager/G7Sensor.swift
++++ b/G7SensorKit/G7SensorKit/G7CGMManager/G7Sensor.swift
+@@ -86,6 +86,10 @@ public final class G7Sensor: G7BluetoothManagerDelegate {
+     /// The sensor answers on control only within an authenticated session.
+     private var controlResponseOnCurrentLink = false
+ 
++    /// The tracked sensor connected without an authentication characteristic,
++    /// which is how a G7 presents itself after its session has been stopped.
++    private var authenticationMissing: Bool = false
++
+     /// The backfill data buffer
+     private var backfillBuffer: [G7BackfillMessage] = []
+ 
+@@ -213,10 +217,15 @@ public final class G7Sensor: G7BluetoothManagerDelegate {
+             // memory-only and are not written to the log archive, which makes the
+             // auth handshake invisible in field diagnostics.
+             self.log.default("Listening for authentication responses for %{public}@", String(describing: peripheralManager.peripheral.name))
++            let isTrackedSensor = self.sensorID != nil && self.sensorID == peripheralManager.peripheral.name
++            self.authenticationMissing = false
+             do {
+                 try peripheral.listenToCharacteristic(.authentication)
+                 self.pendingAuth = true
+             } catch let error {
++                if isTrackedSensor, !peripheral.hasCharacteristic(.authentication) {
++                    self.authenticationMissing = true
++                }
+                 self.delegateQueue.async {
+                     self.delegate?.sensor(self, didError: error)
+                 }
+@@ -247,10 +256,13 @@ public final class G7Sensor: G7BluetoothManagerDelegate {
+             self.log.info("Sensor disconnected: wasRemoteDisconnect:%{public}@", String(describing: wasRemoteDisconnect))
+             if pendingAuth, wasRemoteDisconnect, !controlResponseOnCurrentLink {
+                 suspectedEndOfSession = true // Normal disconnect without auth is likely that G7 app stopped this session
++            } else if authenticationMissing, !controlResponseOnCurrentLink {
++                suspectedEndOfSession = true // A stopped G7 keeps advertising but no longer exposes authentication
+             } else {
+                 suspectedEndOfSession = false
+             }
+             pendingAuth = false
++            authenticationMissing = false
+             controlResponseOnCurrentLink = false
+ 
+             delegateQueue.async {
+diff --git a/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift b/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
+index 40e13ad..0d57098 100644
+--- a/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
++++ b/G7SensorKit/G7SensorKit/G7CGMManager/G7PeripheralManager.swift
+@@ -616,6 +619,10 @@ extension G7PeripheralManager {
+         return getCharacteristicWithUUID(characteristicUUID)?.isNotifying ?? false
+     }
+ 
++    func hasCharacteristic(_ characteristicUUID: CGMServiceCharacteristicUUID) -> Bool {
++        return getCharacteristicWithUUID(characteristicUUID) != nil
++    }
++
+ }
+ 
+ 
