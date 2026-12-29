@@ -49,7 +49,7 @@ index 3b6fe4f..32120c6 100644
  
          let samples = backfill.compactMap { entry -> NewGlucoseSample? in
 diff --git a/NightscoutService/NightscoutServiceKit/NightscoutService.swift b/NightscoutService/NightscoutServiceKit/NightscoutService.swift
-index 4626630..14dd1c2 100644
+index 4626630..4b0d378 100644
 --- a/NightscoutService/NightscoutServiceKit/NightscoutService.swift
 +++ b/NightscoutService/NightscoutServiceKit/NightscoutService.swift
 @@ -7,6 +7,7 @@
@@ -60,15 +60,7 @@ index 4626630..14dd1c2 100644
  import HealthKit
  import LoopKit
  import NightscoutKit
-@@ -65,12 +66,15 @@ public final class NightscoutService: Service {
- 
-     private let log = OSLog(category: "NightscoutService")
- 
-+    private var unreliableGlucoseObserver: NSObjectProtocol?
-+
-     public init() {
-         self.isOnboarded = false
-         self.lockedObjectIdCache = Locked(ObjectIdCache())
+@@ -71,6 +72,7 @@ public final class NightscoutService: Service {
          self.otpManager = OTPManager(secretStore: KeychainManager())
          self.commandSourceV1 = RemoteCommandSourceV1(otpManager: otpManager)
          self.commandSourceV1.delegate = self
@@ -76,12 +68,14 @@ index 4626630..14dd1c2 100644
      }
  
      public required init?(rawState: RawStateValue) {
-@@ -89,6 +93,13 @@ public final class NightscoutService: Service {
+@@ -89,6 +91,15 @@ public final class NightscoutService: Service {
          self.commandSourceV1.delegate = self
          
          restoreCredentials()
 +        observeUnreliableGlucose()
 +    }
++
++    private var unreliableGlucoseObserver: NSObjectProtocol?
 +
 +    deinit {
 +        if let unreliableGlucoseObserver {
