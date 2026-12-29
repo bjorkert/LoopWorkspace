@@ -2,10 +2,8 @@
   "branch": "lnl-customize-test",
   "selection": [
     "no_auth",
-    "override_sens",
     "profiles",
-    "basal_lock",
-    "remote_carb_edit"
+    "basal_lock"
   ],
   "installed": [
     {
@@ -13,13 +11,6 @@
       "file": "no_auth/no_auth.patch",
       "provides": [
         "no_auth"
-      ]
-    },
-    {
-      "name": "override_sens",
-      "file": "override_sens/override_sens.patch",
-      "provides": [
-        "override_sens"
       ]
     },
     {
@@ -35,23 +26,14 @@
       "provides": [
         "basal_lock"
       ]
-    },
-    {
-      "name": "remote_carb_edit",
-      "file": "remote_carb_edit/remote_carb_edit.patch",
-      "provides": [
-        "remote_carb_edit"
-      ]
     }
   ],
   "files": [
     "patches/lnl-01-no_auth.patch",
-    "patches/lnl-02-override_sens.patch",
-    "patches/lnl-03-profiles.patch",
-    "patches/lnl-04-basal_lock.patch",
-    "patches/lnl-05-remote_carb_edit.patch",
+    "patches/lnl-02-profiles.patch",
+    "patches/lnl-03-basal_lock.patch",
     "ci_scripts/ci_post_clone.sh"
   ],
-  "builder_commit": "3b69e5fa2cf8bd0e6ab3a215e7bc8b2957b788df",
+  "builder_commit": "aa3c4c1fe493c5fca12fa8f5d66a1e7d828f20f1",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
