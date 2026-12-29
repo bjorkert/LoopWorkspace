@@ -2,8 +2,7 @@
   "branch": "lnl-customize-test",
   "selection": [
     "no_auth",
-    "profiles",
-    "basal_lock"
+    "profiles"
   ],
   "installed": [
     {
@@ -19,21 +18,13 @@
       "provides": [
         "profiles"
       ]
-    },
-    {
-      "name": "basal_lock",
-      "file": "basal_lock/basal_lock.patch",
-      "provides": [
-        "basal_lock"
-      ]
     }
   ],
   "files": [
     "patches/lnl-01-no_auth.patch",
     "patches/lnl-02-profiles.patch",
-    "patches/lnl-03-basal_lock.patch",
     "ci_scripts/ci_post_clone.sh"
   ],
-  "builder_commit": "aa3c4c1fe493c5fca12fa8f5d66a1e7d828f20f1",
+  "builder_commit": "f1da7145766a99aedb960f91e5e62a790eec4d86",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
