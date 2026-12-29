@@ -1,8 +1,83 @@
 {
-  "branch": "main",
-  "selection": [],
-  "installed": [],
-  "files": [],
-  "builder_commit": "f7f78b774f1e0d8331958aa788628e06ae73d5d9",
+  "branch": "lnl-migrate-test",
+  "selection": [
+    "override_sens",
+    "now_line",
+    "lnl_icon",
+    "2hlollipop",
+    "cgm_sensor_notes",
+    "profiles",
+    "basal_lock",
+    "remote_carb_edit"
+  ],
+  "installed": [
+    {
+      "name": "override_sens",
+      "file": "override_sens/override_sens.patch",
+      "provides": [
+        "override_sens"
+      ]
+    },
+    {
+      "name": "now_line",
+      "file": "now_line/now_line.patch",
+      "provides": [
+        "now_line"
+      ]
+    },
+    {
+      "name": "lnl_icon",
+      "file": "lnl_icon/lnl_icon.patch",
+      "provides": [
+        "lnl_icon"
+      ]
+    },
+    {
+      "name": "2hlollipop",
+      "file": "2hlollipop/2hlollipop.patch",
+      "provides": [
+        "2hlollipop"
+      ]
+    },
+    {
+      "name": "cgm_sensor_notes",
+      "file": "cgm_sensor_notes/cgm_sensor_notes.patch",
+      "provides": [
+        "cgm_sensor_notes"
+      ]
+    },
+    {
+      "name": "profiles",
+      "file": "profiles/profiles.patch",
+      "provides": [
+        "profiles"
+      ]
+    },
+    {
+      "name": "basal_lock",
+      "file": "basal_lock/basal_lock.patch",
+      "provides": [
+        "basal_lock"
+      ]
+    },
+    {
+      "name": "remote_carb_edit",
+      "file": "remote_carb_edit/remote_carb_edit.patch",
+      "provides": [
+        "remote_carb_edit"
+      ]
+    }
+  ],
+  "files": [
+    "patches/lnl-01-override_sens.patch",
+    "patches/lnl-02-now_line.patch",
+    "patches/lnl-03-lnl_icon.patch",
+    "patches/lnl-04-2hlollipop.patch",
+    "patches/lnl-05-cgm_sensor_notes.patch",
+    "patches/lnl-06-profiles.patch",
+    "patches/lnl-07-basal_lock.patch",
+    "patches/lnl-08-remote_carb_edit.patch"
+  ],
+  "builder_commit": "996d8a62cc0ab474e1f14ca21708c85ef211b6fc",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
