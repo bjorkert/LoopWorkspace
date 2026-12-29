@@ -70,6 +70,6 @@
     "patches/lnl-07-remote_carb_edit.patch",
     "ci_scripts/ci_post_clone.sh"
   ],
-  "builder_commit": "23b93cdc033a18cf6e80c6c004eec63c4b3addb8",
+  "builder_commit": "ef5e00008d506ee9eee3fa696da16f2a337b5eb8",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
