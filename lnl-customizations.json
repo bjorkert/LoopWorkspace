@@ -1,15 +1,40 @@
 {
   "branch": "lnl-customize-test",
   "selection": [
-    "no_auth",
-    "profiles"
+    "override_sens",
+    "now_line",
+    "lnl_icon",
+    "2hlollipop",
+    "profiles",
+    "basal_lock"
   ],
   "installed": [
     {
-      "name": "no_auth",
-      "file": "no_auth/no_auth.patch",
+      "name": "override_sens",
+      "file": "override_sens/override_sens.patch",
       "provides": [
-        "no_auth"
+        "override_sens"
+      ]
+    },
+    {
+      "name": "now_line",
+      "file": "now_line/now_line.patch",
+      "provides": [
+        "now_line"
+      ]
+    },
+    {
+      "name": "lnl_icon",
+      "file": "lnl_icon/lnl_icon.patch",
+      "provides": [
+        "lnl_icon"
+      ]
+    },
+    {
+      "name": "2hlollipop",
+      "file": "2hlollipop/2hlollipop.patch",
+      "provides": [
+        "2hlollipop"
       ]
     },
     {
@@ -18,13 +43,24 @@
       "provides": [
         "profiles"
       ]
+    },
+    {
+      "name": "basal_lock",
+      "file": "basal_lock/basal_lock.patch",
+      "provides": [
+        "basal_lock"
+      ]
     }
   ],
   "files": [
-    "patches/lnl-01-no_auth.patch",
-    "patches/lnl-02-profiles.patch",
+    "patches/lnl-01-override_sens.patch",
+    "patches/lnl-02-now_line.patch",
+    "patches/lnl-03-lnl_icon.patch",
+    "patches/lnl-04-2hlollipop.patch",
+    "patches/lnl-05-profiles.patch",
+    "patches/lnl-06-basal_lock.patch",
     "ci_scripts/ci_post_clone.sh"
   ],
-  "builder_commit": "d4fa7ec0e84207d53a4923a3c9c626c796671cc2",
+  "builder_commit": "f7f78b774f1e0d8331958aa788628e06ae73d5d9",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
