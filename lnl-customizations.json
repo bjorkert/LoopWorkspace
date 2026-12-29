@@ -25,6 +25,6 @@
     "patches/lnl-02-profiles.patch",
     "ci_scripts/ci_post_clone.sh"
   ],
-  "builder_commit": "f1da7145766a99aedb960f91e5e62a790eec4d86",
+  "builder_commit": "d4fa7ec0e84207d53a4923a3c9c626c796671cc2",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
