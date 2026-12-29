@@ -1,0 +1,75 @@
+{
+  "branch": "lnl-customize-test",
+  "selection": [
+    "no_auth",
+    "override_sens",
+    "profiles",
+    "basal_lock",
+    "remote_carb_edit",
+    "cgm_sensor_notes",
+    "future_carbs_4h"
+  ],
+  "installed": [
+    {
+      "name": "future_carbs_4h",
+      "file": "future_carbs_4h/future_carbs_4h.patch",
+      "provides": [
+        "future_carbs_4h"
+      ]
+    },
+    {
+      "name": "no_auth",
+      "file": "no_auth/no_auth.patch",
+      "provides": [
+        "no_auth"
+      ]
+    },
+    {
+      "name": "override_sens",
+      "file": "override_sens/override_sens.patch",
+      "provides": [
+        "override_sens"
+      ]
+    },
+    {
+      "name": "cgm_sensor_notes",
+      "file": "cgm_sensor_notes/cgm_sensor_notes.patch",
+      "provides": [
+        "cgm_sensor_notes"
+      ]
+    },
+    {
+      "name": "profiles",
+      "file": "profiles/profiles.patch",
+      "provides": [
+        "profiles"
+      ]
+    },
+    {
+      "name": "basal_lock",
+      "file": "basal_lock/basal_lock.patch",
+      "provides": [
+        "basal_lock"
+      ]
+    },
+    {
+      "name": "remote_carb_edit",
+      "file": "remote_carb_edit/remote_carb_edit.patch",
+      "provides": [
+        "remote_carb_edit"
+      ]
+    }
+  ],
+  "files": [
+    "patches/lnl-01-future_carbs_4h.patch",
+    "patches/lnl-02-no_auth.patch",
+    "patches/lnl-03-override_sens.patch",
+    "patches/lnl-04-cgm_sensor_notes.patch",
+    "patches/lnl-05-profiles.patch",
+    "patches/lnl-06-basal_lock.patch",
+    "patches/lnl-07-remote_carb_edit.patch",
+    "ci_scripts/ci_post_clone.sh"
+  ],
+  "builder_commit": "23b93cdc033a18cf6e80c6c004eec63c4b3addb8",
+  "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
+}
