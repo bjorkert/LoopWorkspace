@@ -1,13 +1,13 @@
 {
   "branch": "lnl-customize-test",
   "selection": [
+    "future_carbs_4h",
     "no_auth",
     "override_sens",
+    "cgm_sensor_notes",
     "profiles",
     "basal_lock",
-    "remote_carb_edit",
-    "cgm_sensor_notes",
-    "future_carbs_4h"
+    "remote_carb_edit"
   ],
   "installed": [
     {
