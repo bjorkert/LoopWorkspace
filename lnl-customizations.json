@@ -78,6 +78,6 @@
     "patches/lnl-07-basal_lock.patch",
     "patches/lnl-08-remote_carb_edit.patch"
   ],
-  "builder_commit": "996d8a62cc0ab474e1f14ca21708c85ef211b6fc",
+  "builder_commit": "d8fae067db8e3c558fc0de0be649d727a53a753f",
   "patch_commit": "1aa3319735ee600a189a82cf7e33ba19e76f56be"
 }
